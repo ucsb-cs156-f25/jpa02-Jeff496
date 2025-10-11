@@ -21,7 +21,6 @@ public class TeamTest {
         teamSameName = new Team("test-team");
         teamSameMembers = new Team("other-team");
         teamDiff = new Team("other-team");
-        dev = new Developer("bob");
         team.addMember("alice");
         teamSameName.addMember("alice");
         teamSameMembers.addMember("alice");
@@ -35,7 +34,7 @@ public class TeamTest {
 
     @Test
     public void toString_returns_correct_string() {
-       assertEquals("Team(name=test-team, members=[])", team.toString());
+       assertEquals("Team(name=test-team, members=[alice])", team.toString());
     }
 
     // TODO: Add additional tests as needed to get to 100% jacoco line coverage, and
@@ -72,10 +71,18 @@ public class TeamTest {
     }
 
     @Test
-    public void nameFalseMembersTrue() {
+    public void nameFalseMembersFalse() {
         Team t = new Team("other-team");
         t.addMember("bob");
         assertEquals(false, team.equals(t));
+    }
+
+    @Test
+    public void differentHashCode() {
+        Team t = new Team("test-team");
+        int result = t.hashCode();
+        int expectedResult = -1226298695;
+        assertEquals(expectedResult, result);
     }
 
 }
