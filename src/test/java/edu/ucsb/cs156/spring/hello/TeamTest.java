@@ -8,10 +8,24 @@ import org.junit.jupiter.api.Test;
 public class TeamTest {
 
     Team team;
+    Team team1;
+    Team teamSameName;
+    Team teamSameMembers;
+    Team teamDiff;
+    Developer dev;
 
     @BeforeEach
     public void setup() {
-        team = new Team("test-team");    
+        team = new Team("test-team");
+        team1 = new Team("test-team");
+        teamSameName = new Team("test-team");
+        teamSameMembers = new Team("other-team");
+        teamDiff = new Team("other-team");
+        dev = new Developer("bob");
+        team.addMember("alice");
+        teamSameName.addMember("alice");
+        teamSameMembers.addMember("alice");
+        teamDiff.addMember("bob");
     }
 
     @Test
@@ -19,8 +33,49 @@ public class TeamTest {
        assert(team.getName().equals("test-team"));
     }
 
-   
+    @Test
+    public void toString_returns_correct_string() {
+       assertEquals("Team(name=test-team, members=[])", team.toString());
+    }
+
     // TODO: Add additional tests as needed to get to 100% jacoco line coverage, and
     // 100% mutation coverage (all mutants timed out or killed)
+
+    @Test
+    public void sameObject() {
+        assert(team.equals(team));
+    }
+
+    @Test
+    public void differentClass() {
+        assertEquals(team.equals(dev), false);
+    }
+
+    @Test
+    public void nameTrueMembersTrue() {
+        assertEquals(true, team.equals(teamSameName));
+    }
+
+
+    @Test
+    public void nameTrueMembersFalse() {
+        Team t = new Team("test-team");
+        t.addMember("bob");
+        assertEquals(false, team.equals(t));
+    }
+
+    @Test
+    public void nameFalseMembersTrue() {
+        Team t = new Team("other-team");
+        t.addMember("alice");
+        assertEquals(false, team.equals(t));
+    }
+
+    @Test
+    public void nameFalseMembersTrue() {
+        Team t = new Team("other-team");
+        t.addMember("bob");
+        assertEquals(false, team.equals(t));
+    }
 
 }
